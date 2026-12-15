@@ -1,0 +1,30 @@
+# tools and caches
+.venv/
+.idea/
+__pycache__/
+.Xil/
+.gen/
+.srcs/
+clockInfo.txt
+*.exe
+*.log
+*.jou
+
+# private working notes, course brief, report draft (submitted separately)
+PROJECT_NOTES.md
+PROJECT_EXPLAINED.html
+VIDEO_SCRIPT.md
+SKEL4673_Project_26271_Individual.pdf
+report/*.docx
+mlp_params_before.h
+
+# HLS builds: keep only the synthesis and co-simulation reports
+/*/hls.app
+/*/solution1/**
+!/*/solution1/**/
+!/*/solution1/syn/report/*.rpt
+!/*/solution1/sim/report/*.rpt
+
+# Vivado builds: keep only the timing, utilisation and power reports
+/vivado/*/*
+!/vivado/*/*.rpt

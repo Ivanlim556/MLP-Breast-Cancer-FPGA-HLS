@@ -1,0 +1,266 @@
+
+
+================================================================
+== Synthesis Summary Report of 'mlp'
+================================================================
++ General Information: 
+    * Date:           Tue Dec 15 22:22:39 2026
+    * Version:        2024.2 (Build 5238294 on Nov  8 2024)
+    * Project:        e4_w14
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: kintexuplus
+    * Target device:  xcku5p-ffvb676-2-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +------------------------+------+------+---------+---------+----------+---------+------+----------+------+---------+------------+------------+-----+
+    |         Modules        | Issue|      | Latency | Latency | Iteration|         | Trip |          |      |         |            |            |     |
+    |         & Loops        | Type | Slack| (cycles)|   (ns)  |  Latency | Interval| Count| Pipelined| BRAM |   DSP   |     FF     |     LUT    | URAM|
+    +------------------------+------+------+---------+---------+----------+---------+------+----------+------+---------+------------+------------+-----+
+    |+ mlp                   |     -|  0.58|       13|  130.000|         -|       14|     -|        no|     -|  37 (2%)|  1789 (~0%)|  1182 (~0%)|    -|
+    | + mlp_Pipeline_HIDDEN  |     -|  0.58|       11|  110.000|         -|       11|     -|        no|     -|  30 (1%)|  1365 (~0%)|   941 (~0%)|    -|
+    |  o HIDDEN              |     -|  7.30|        9|   90.000|         3|        1|     8|       yes|     -|        -|           -|           -|    -|
+    +------------------------+------+------+---------+---------+----------+---------+------+----------+------+---------+------------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* Other Ports
++-----------+---------+-----------+----------+
+| Port      | Mode    | Direction | Bitwidth |
++-----------+---------+-----------+----------+
+| ap_return |         | out       | 17       |
+| x_0       | ap_none | in        | 14       |
+| x_1       | ap_none | in        | 14       |
+| x_10      | ap_none | in        | 14       |
+| x_11      | ap_none | in        | 14       |
+| x_12      | ap_none | in        | 14       |
+| x_13      | ap_none | in        | 14       |
+| x_14      | ap_none | in        | 14       |
+| x_15      | ap_none | in        | 14       |
+| x_16      | ap_none | in        | 14       |
+| x_17      | ap_none | in        | 14       |
+| x_18      | ap_none | in        | 14       |
+| x_19      | ap_none | in        | 14       |
+| x_2       | ap_none | in        | 14       |
+| x_20      | ap_none | in        | 14       |
+| x_21      | ap_none | in        | 14       |
+| x_22      | ap_none | in        | 14       |
+| x_23      | ap_none | in        | 14       |
+| x_24      | ap_none | in        | 14       |
+| x_25      | ap_none | in        | 14       |
+| x_26      | ap_none | in        | 14       |
+| x_27      | ap_none | in        | 14       |
+| x_28      | ap_none | in        | 14       |
+| x_29      | ap_none | in        | 14       |
+| x_3       | ap_none | in        | 14       |
+| x_4       | ap_none | in        | 14       |
+| x_5       | ap_none | in        | 14       |
+| x_6       | ap_none | in        | 14       |
+| x_7       | ap_none | in        | 14       |
+| x_8       | ap_none | in        | 14       |
+| x_9       | ap_none | in        | 14       |
++-----------+---------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst    | reset      | ap_rst                            |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+--------------------------------------------+
+| Argument | Direction | Datatype                                   |
++----------+-----------+--------------------------------------------+
+| x        | in        | ap_fixed<14, 5, AP_RND, AP_SAT, 0> const * |
+| return   | out       | ap_fixed<17, 8, AP_TRN, AP_WRAP, 0>        |
++----------+-----------+--------------------------------------------+
+
+* SW-to-HW Mapping
++----------+--------------+---------+
+| Argument | HW Interface | HW Type |
++----------+--------------+---------+
+| x        | x_0          | port    |
+| x        | x_1          | port    |
+| x        | x_2          | port    |
+| x        | x_3          | port    |
+| x        | x_4          | port    |
+| x        | x_5          | port    |
+| x        | x_6          | port    |
+| x        | x_7          | port    |
+| x        | x_8          | port    |
+| x        | x_9          | port    |
+| x        | x_10         | port    |
+| x        | x_11         | port    |
+| x        | x_12         | port    |
+| x        | x_13         | port    |
+| x        | x_14         | port    |
+| x        | x_15         | port    |
+| x        | x_16         | port    |
+| x        | x_17         | port    |
+| x        | x_18         | port    |
+| x        | x_19         | port    |
+| x        | x_20         | port    |
+| x        | x_21         | port    |
+| x        | x_22         | port    |
+| x        | x_23         | port    |
+| x        | x_24         | port    |
+| x        | x_25         | port    |
+| x        | x_26         | port    |
+| x        | x_27         | port    |
+| x        | x_28         | port    |
+| x        | x_29         | port    |
+| return   | ap_return    | port    |
++----------+--------------+---------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++----------------------------+-----+--------+-------------+--------+----------+---------+
+| Name                       | DSP | Pragma | Variable    | Op     | Impl     | Latency |
++----------------------------+-----+--------+-------------+--------+----------+---------+
+| + mlp                      | 37  |        |             |        |          |         |
+|   mul_17s_13ns_29_1_1_U103 | 1   |        | mul_ln79    | mul    | auto     | 0       |
+|   mul_17s_14ns_29_1_1_U104 | 1   |        | mul_ln79_1  | mul    | auto     | 0       |
+|   mul_17s_13s_29_1_1_U105  | 1   |        | mul_ln79_2  | mul    | auto     | 0       |
+|   mul_17s_13s_29_1_1_U106  | 1   |        | mul_ln79_3  | mul    | auto     | 0       |
+|   mul_17s_14ns_29_1_1_U107 | 1   |        | mul_ln79_4  | mul    | auto     | 0       |
+|   sub_ln79_fu_660_p2       |     |        | sub_ln79    | sub    | fabric   | 0       |
+|   mul_17s_13s_29_1_1_U108  | 1   |        | mul_ln79_5  | mul    | auto     | 0       |
+|   mul_17s_11ns_28_1_1_U109 | 1   |        | mul_ln79_6  | mul    | auto     | 0       |
+|   add_ln81_1_fu_720_p2     |     |        | add_ln81_1  | add    | fabric   | 0       |
+|   add_ln81_2_fu_726_p2     |     |        | add_ln81_2  | add    | fabric   | 0       |
+|  + mlp_Pipeline_HIDDEN     | 30  |        |             |        |          |         |
+|    mul_13s_14s_27_1_1_U1   | 1   |        | mul_ln59    | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U2   | 1   |        | mul_ln59_1  | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U3   | 1   |        | mul_ln59_2  | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U4   | 1   |        | mul_ln59_3  | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U5   | 1   |        | mul_ln59_4  | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U6   | 1   |        | mul_ln59_5  | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U7   | 1   |        | mul_ln59_6  | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U8   | 1   |        | mul_ln59_7  | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U9   | 1   |        | mul_ln59_8  | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U10  | 1   |        | mul_ln59_9  | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U11  | 1   |        | mul_ln59_10 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U12  | 1   |        | mul_ln59_11 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U13  | 1   |        | mul_ln59_12 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U14  | 1   |        | mul_ln59_13 | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U15  | 1   |        | mul_ln59_14 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U16  | 1   |        | mul_ln59_15 | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U17  | 1   |        | mul_ln59_16 | mul    | auto     | 0       |
+|    mul_11s_14s_25_1_1_U18  | 1   |        | mul_ln59_17 | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U19  | 1   |        | mul_ln59_18 | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U20  | 1   |        | mul_ln59_19 | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U21  | 1   |        | mul_ln59_20 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U22  | 1   |        | mul_ln59_21 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U23  | 1   |        | mul_ln59_22 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U24  | 1   |        | mul_ln59_23 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U25  | 1   |        | mul_ln59_24 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U26  | 1   |        | mul_ln59_25 | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U27  | 1   |        | mul_ln59_26 | mul    | auto     | 0       |
+|    mul_12s_14s_26_1_1_U28  | 1   |        | mul_ln59_27 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U29  | 1   |        | mul_ln59_28 | mul    | auto     | 0       |
+|    mul_13s_14s_27_1_1_U30  | 1   |        | mul_ln59_29 | mul    | auto     | 0       |
+|    add_ln61_fu_1757_p2     |     |        | add_ln61    | add    | fabric   | 0       |
+|    add_ln61_1_fu_1767_p2   |     |        | add_ln61_1  | add    | fabric   | 0       |
+|    add_ln61_2_fu_1777_p2   |     |        | add_ln61_2  | add    | fabric   | 0       |
+|    add_ln61_3_fu_1787_p2   |     |        | add_ln61_3  | add    | fabric   | 0       |
+|    add_ln61_6_fu_1809_p2   |     |        | add_ln61_6  | add    | fabric   | 0       |
+|    add_ln61_7_fu_1819_p2   |     |        | add_ln61_7  | add    | fabric   | 0       |
+|    add_ln61_9_fu_1835_p2   |     |        | add_ln61_9  | add    | fabric   | 0       |
+|    add_ln61_10_fu_1845_p2  |     |        | add_ln61_10 | add    | fabric   | 0       |
+|    add_ln61_11_fu_1855_p2  |     |        | add_ln61_11 | add    | fabric   | 0       |
+|    add_ln61_14_fu_1873_p2  |     |        | add_ln61_14 | add    | fabric   | 0       |
+|    add_ln61_15_fu_1883_p2  |     |        | add_ln61_15 | add    | fabric   | 0       |
+|    add_ln61_16_fu_1893_p2  |     |        | add_ln61_16 | add    | fabric   | 0       |
+|    add_ln61_17_fu_1899_p2  |     |        | add_ln61_17 | add    | fabric   | 0       |
+|    add_ln61_18_fu_1909_p2  |     |        | add_ln61_18 | add    | fabric   | 0       |
+|    add_ln61_19_fu_1919_p2  |     |        | add_ln61_19 | add    | fabric   | 0       |
+|    add_ln61_21_fu_1931_p2  |     |        | add_ln61_21 | add    | fabric   | 0       |
+|    add_ln61_22_fu_1941_p2  |     |        | add_ln61_22 | add    | fabric   | 0       |
+|    add_ln61_24_fu_1957_p2  |     |        | add_ln61_24 | add    | fabric   | 0       |
+|    add_ln61_25_fu_1967_p2  |     |        | add_ln61_25 | add    | fabric   | 0       |
+|    add_ln61_26_fu_1977_p2  |     |        | add_ln61_26 | add    | fabric   | 0       |
+|    icmp_ln71_fu_2005_p2    |     |        | icmp_ln71   | setgt  | auto     | 0       |
+|    h_fu_2010_p3            |     |        | h           | select | auto_sel | 0       |
+|    j_fu_1036_p2            |     |        | j           | add    | fabric   | 0       |
+|    icmp_ln51_fu_1042_p2    |     |        | icmp_ln51   | seteq  | auto     | 0       |
++----------------------------+-----+--------+-------------+--------+----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++------------------------+--------+------+------+------+--------+------------+------+---------+------------------+
+| Name                   | Usage  | Type | BRAM | URAM | Pragma | Variable   | Impl | Latency | Bitwidth, Depth, |
+|                        |        |      |      |      |        |            |      |         | Banks            |
++------------------------+--------+------+------+------+--------+------------+------+---------+------------------+
+| + mlp                  |        |      | 0    | 0    |        |            |      |         |                  |
+|  + mlp_Pipeline_HIDDEN |        |      | 0    | 0    |        |            |      |         |                  |
+|    p_ZL2W0_0_U         | rom_1p |      |      |      |        | p_ZL2W0_0  | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_1_U         | rom_1p |      |      |      |        | p_ZL2W0_1  | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_2_U         | rom_1p |      |      |      |        | p_ZL2W0_2  | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_3_U         | rom_1p |      |      |      |        | p_ZL2W0_3  | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_4_U         | rom_1p |      |      |      |        | p_ZL2W0_4  | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_5_U         | rom_1p |      |      |      |        | p_ZL2W0_5  | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_6_U         | rom_1p |      |      |      |        | p_ZL2W0_6  | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_7_U         | rom_1p |      |      |      |        | p_ZL2W0_7  | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_8_U         | rom_1p |      |      |      |        | p_ZL2W0_8  | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_9_U         | rom_1p |      |      |      |        | p_ZL2W0_9  | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_10_U        | rom_1p |      |      |      |        | p_ZL2W0_10 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_11_U        | rom_1p |      |      |      |        | p_ZL2W0_11 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_12_U        | rom_1p |      |      |      |        | p_ZL2W0_12 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_13_U        | rom_1p |      |      |      |        | p_ZL2W0_13 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_14_U        | rom_1p |      |      |      |        | p_ZL2W0_14 | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_15_U        | rom_1p |      |      |      |        | p_ZL2W0_15 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_16_U        | rom_1p |      |      |      |        | p_ZL2W0_16 | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_17_U        | rom_1p |      |      |      |        | p_ZL2W0_17 | auto | 1       | 11, 8, 1         |
+|    p_ZL2W0_18_U        | rom_1p |      |      |      |        | p_ZL2W0_18 | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_19_U        | rom_1p |      |      |      |        | p_ZL2W0_19 | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_20_U        | rom_1p |      |      |      |        | p_ZL2W0_20 | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_21_U        | rom_1p |      |      |      |        | p_ZL2W0_21 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_22_U        | rom_1p |      |      |      |        | p_ZL2W0_22 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_23_U        | rom_1p |      |      |      |        | p_ZL2W0_23 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_24_U        | rom_1p |      |      |      |        | p_ZL2W0_24 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_25_U        | rom_1p |      |      |      |        | p_ZL2W0_25 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_26_U        | rom_1p |      |      |      |        | p_ZL2W0_26 | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_27_U        | rom_1p |      |      |      |        | p_ZL2W0_27 | auto | 1       | 12, 8, 1         |
+|    p_ZL2W0_28_U        | rom_1p |      |      |      |        | p_ZL2W0_28 | auto | 1       | 13, 8, 1         |
+|    p_ZL2W0_29_U        | rom_1p |      |      |      |        | p_ZL2W0_29 | auto | 1       | 13, 8, 1         |
+|    B0_U                | rom_1p |      |      |      |        | B0         | auto | 1       | 13, 8, 1         |
++------------------------+--------+------+------+------+--------+------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+----------------------------+---------------------------+
+| Type            | Options                    | Location                  |
++-----------------+----------------------------+---------------------------+
+| inline          |                            | mlp.cpp:16 in tree_sum    |
+| array_partition | variable=t complete        | mlp.cpp:18 in tree_sum, t |
+| unroll          |                            | mlp.cpp:20 in tree_sum    |
+| unroll          |                            | mlp.cpp:25 in tree_sum    |
+| unroll          |                            | mlp.cpp:27 in tree_sum    |
+| array_partition | variable=x complete        | mlp.cpp:41 in mlp, x      |
+| array_partition | variable=W0 dim=1 complete | mlp.cpp:42 in mlp, W0     |
+| array_partition | variable=W1 dim=1 complete | mlp.cpp:43 in mlp, W1     |
+| array_partition | variable=h complete        | mlp.cpp:47 in mlp, h      |
+| pipeline        | II=1                       | mlp.cpp:53 in mlp         |
+| unroll          |                            | mlp.cpp:58 in mlp         |
+| unroll          |                            | mlp.cpp:78 in mlp         |
++-----------------+----------------------------+---------------------------+
+
+
